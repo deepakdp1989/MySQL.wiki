@@ -1,7 +1,30 @@
+Reference: https://www.pragimtech.com/courses/sql-server-tutorial-for-beginners/
+https://www.youtube.com/user/kudvenkat/community
+
 1. ACID properties
-2. Normalization
-3. Indexes
-4. Foreign Keys
-5. Find nth highest salary - with rank() and without rank()
+2. Normalization - 1nf, 2nf, 3 nf
+3. Indexes - clustered and non-clustered indexes.
+4. Primary keys, Foreign Keys, Unique keys, Composite keys
+5. Find nth highest salary - with rank() and without rank(), LIMIT
 6. Find organization heirarcy
-7. 
+7. Delete duplicate rows in a table - with and without partition(), row_number
+8. Joins - Self join, alias, Left join, Right join.
+7. Union, Union All, Full Union, Coalesce
+8. Group by and then order by. Order by and then group by.
+9. Delete from multiple tables.
+10. Get last generated id
+11. With statement
+12. Transactions
+13. Replace NULL
+14. Stored procedures
+15. Temporary tables
+16. Views
+17. Check version of database, information_schema, process list
+18. Common Table Expression
+19. Views
+20. Derived tables
+21. Alternative for Group by in MS SQL
+22. Preventing SQL injection
+23. Deadlock prevention and handling
+24. Snapshots
+25. Data Warehousing and Data Mining - Snowflake Schema and Star Schema.

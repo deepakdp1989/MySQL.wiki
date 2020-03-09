@@ -23,7 +23,7 @@ https://www.percona.com/blog/
 16. Views
 17. Check version of database, information_schema, process list
 18. Common Table Expression
-19. Views, Triggers.
+19. Views, Triggers, Cursor
 20. Derived tables
 21. Alternative for Group by in MS SQL
 22. Preventing SQL injection

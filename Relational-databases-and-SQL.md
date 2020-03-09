@@ -1,7 +1,7 @@
 Reference: 
 https://www.pragimtech.com/courses/sql-server-tutorial-for-beginners/
 https://www.youtube.com/user/kudvenkat/community
-Percona blog
+https://www.percona.com/blog/
 
 1. ACID properties
 2. Normalization - 1nf, 2nf, 3 nf
@@ -30,3 +30,7 @@ Percona blog
 23. Deadlock prevention and handling
 24. Snapshots
 25. Data Warehousing and Data Mining - Snowflake Schema and Star Schema.
+26. Replication
+27. Sharding
+28. Clustering, Distributed databases
+29. Horizontal scaling, Vertical scaling. Read/Write.

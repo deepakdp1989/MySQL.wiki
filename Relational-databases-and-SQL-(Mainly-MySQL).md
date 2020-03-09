@@ -1,14 +1,16 @@
-Reference: https://www.pragimtech.com/courses/sql-server-tutorial-for-beginners/
+Reference: 
+https://www.pragimtech.com/courses/sql-server-tutorial-for-beginners/
 https://www.youtube.com/user/kudvenkat/community
+Percona blog
 
 1. ACID properties
 2. Normalization - 1nf, 2nf, 3 nf
 3. Indexes - clustered and non-clustered indexes.
 4. Primary keys, Foreign Keys, Unique keys, Composite keys
 5. Find nth highest salary - with rank() and without rank(), LIMIT
-6. Find organization heirarcy
+6. Find organization heirarchy
 7. Delete duplicate rows in a table - with and without partition(), row_number
-8. Joins - Self join, alias, Left join, Right join.
+8. Joins - Self join, alias, Left join, Right join, sub queries, exists
 7. Union, Union All, Full Union, Coalesce
 8. Group by and then order by. Order by and then group by.
 9. Delete from multiple tables.

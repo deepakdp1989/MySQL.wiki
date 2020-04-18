@@ -17,7 +17,7 @@
 
 Codd's rules:
 
-3. **Indexes ** clustered and non-clustered indexes, B tree, heap data structure.
+3. **Indexes** clustered and non-clustered indexes, B tree, heap data structure.
 
 Difference between **Clustered and NonClustered Index**:
 1. **Only one clustered index per table**, where as you can have more than one non clustered index

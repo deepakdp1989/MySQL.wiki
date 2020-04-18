@@ -1,4 +1,5 @@
 1. **ACID** properties   
+
 **Atomocity**: "The entire transaction happens at once or doesn't happen at all"   
 
 **Consistency**: "The database must be consistent before and after the transaction"   
@@ -8,7 +9,8 @@
 **Durability**: "The changes of a successful transaction occurs even if the system failure occurs"   
 
 
-2. **Normalization **-
+2. **Normalization**   
+
 1 nf: Columns have values in smallest breakable unit.
 2 nf: Remove redundancy and Create relationship between the tables using foreign keys.
 3 nf: Does not contain columns (attributes) that are not fully dependent upon the primary key

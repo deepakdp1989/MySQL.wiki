@@ -1,8 +1,12 @@
-1. **ACID** properties \n
-**Atomocity**: "The entire transaction happens at once or doesn't happen at all"
-**Consistency**: "The database must be consistent before and after the transaction"
-**Isolation**: "Multiple transaction happen independently without interference"
-**Durability**: "The changes of a successful transaction occurs even if the system failure occurs"
+1. **ACID** properties   
+**Atomocity**: "The entire transaction happens at once or doesn't happen at all"   
+
+**Consistency**: "The database must be consistent before and after the transaction"   
+
+**Isolation**: "Multiple transaction happen independently without interference"   
+
+**Durability**: "The changes of a successful transaction occurs even if the system failure occurs"   
+
 
 2. **Normalization **-
 1 nf: Columns have values in smallest breakable unit.

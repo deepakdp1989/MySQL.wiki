@@ -72,19 +72,33 @@ reference: https://www.geeksforgeeks.org/find-nth-highest-salary-table/
 17. Check version of database, information_schema, process list
 
 18. Common Table Expression
+
 19. Views, Triggers, Cursor
+
 20. Derived tables
+
 21. Alternative for Group by in MS SQL
+
 22. Preventing SQL injection
+
 23. Deadlock prevention and handling
+
 24. Snapshots
+
 25. Data Warehousing and Data Mining - Snowflake Schema and Star Schema.
+
 26. Replication
+
 27. Sharding
+
 28. Clustering, Distributed databases
+
 29. Horizontal scaling, Vertical scaling. Read/Write.
+
 30. Control files:
+
 31. Query Optimization:
+
 
 Reference: 
 https://www.pragimtech.com/courses/sql-server-tutorial-for-beginners/

@@ -11,8 +11,8 @@
 
 2. **Normalization**   
 
-1 nf: Columns have values in smallest breakable unit.
-2 nf: Remove redundancy and Create relationship between the tables using foreign keys.
+1 nf: Columns have values in smallest breakable unit.  
+2 nf: Remove redundancy and Create relationship between the tables using foreign keys.  
 3 nf: Does not contain columns (attributes) that are not fully dependent upon the primary key
 
 Codd's rules:

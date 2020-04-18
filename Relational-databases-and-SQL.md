@@ -23,6 +23,7 @@ Difference between **Clustered and NonClustered Index**:
 1. **Only one clustered index per table**, where as you can have more than one non clustered index
 2. **Clustered index is faster than a non clustered index**, because, the non-clustered index has to refer back to the table, if the selected column is not present in the index.
 3. **Clustered index determines the storage order of rows in the table**, and hence doesn't require additional disk space, but where as a Non Clustered index is stored seperately from the table, additional storage space is required.
+Non-clustered index creates an object and points 
 
 4. Primary keys, Foreign Keys, Unique keys, Composite keys/index
 
@@ -31,7 +32,9 @@ Explain plan
 All columns in Group By to be selected
 
 6. Database engines:
-
+MySQL: iSAM,  
+MSQL:  
+Oracle:  
 
 7. Find nth highest salary - with rank() and without rank(), LIMIT
 
@@ -63,7 +66,28 @@ reference: https://www.geeksforgeeks.org/find-nth-highest-salary-table/
 
 6. Find organization heirarchy
 
-7. Delete duplicate rows in a table - with and without partition(), row_number
+7. Delete duplicate rows in a table - with and without partition(), row_number  
+
+Using Max():
+`DELETE FROM [SampleDB].[dbo].[Employee]`
+    `WHERE ID NOT IN`
+    `(`
+        `SELECT MAX(ID) AS MaxRecordID`
+        `FROM [SampleDB].[dbo].[Employee]`
+        `GROUP BY [FirstName], `
+                 `[LastName], `
+                 `[Country]`
+    `);`
+
+Using:  
+`WITH EmployeesCTE As  `
+`(  `
+`SELECT *, ROW_NUMBER() OVER (PARTITION BY ID ORDER BY ID) AS RowNumber`
+`FROM Employees`
+`)`
+`DELETE FROM EmployeesCTE WHERE RowNumber > 1;`
+
+
 
 8. Joins - Self join, alias, Left join, Right join, sub queries, exists
 
@@ -126,7 +150,7 @@ If the temporary table is created inside the stored procedure, it gets dropped a
 
 27. Sharding
 
-28. Clustering, Distributed databases
+28. Database Clustering, Distributed databases
 
 29. Horizontal scaling, Vertical scaling. Read/Write.
 

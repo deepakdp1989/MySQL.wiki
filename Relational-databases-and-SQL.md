@@ -17,7 +17,7 @@
 
 Codd's rules:
 
-3. Indexes - clustered and non-clustered indexes, B tree, heap data structure.
+3. **Indexes **- clustered and non-clustered indexes, B tree, heap data structure.
 
 Difference between **Clustered and NonClustered Index**:
 1. **Only one clustered index per table**, where as you can have more than one non clustered index
@@ -25,9 +25,9 @@ Difference between **Clustered and NonClustered Index**:
 3. **Clustered index determines the storage order of rows in the table**, and hence doesn't require additional disk space, but where as a Non Clustered index is stored seperately from the table, additional storage space is required.
 Non-clustered index creates an object and points 
 
-4. Primary keys, Foreign Keys, Unique keys, Composite keys/index
+4. Primary keys, Foreign Keys, Unique keys, Composite keys / index
 
-5.  Query Optmization:
+5.  **Query Optmization**:
 Explain plan
 All columns in Group By to be selected
 
@@ -118,7 +118,9 @@ https://csharp-video-tutorials.blogspot.com/2015/08/phantom-reads-example-in-sql
 
 14. Stored procedures
 
-15. Temporary tables. How and where to use it? Views vs temporary tables.
+15. Temporary variables and tables. How and where to use it? Views vs temporary tables.  
+
+https://www.c-sharpcorner.com/article/difference-among-cte-derived-table-temp-table-sub-query/
 
 By default, all temporary tables are removed by MySQL when the connection is closed. However, if you develop an application that uses connection pools (commonly in Web applications) or persistent connections (commonly in desktop applications), then there is no guarantee that the temporary tables will be removed automatically when your business logic is executed, because the database connection may be still physically open.
 

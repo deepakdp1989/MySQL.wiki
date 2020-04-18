@@ -1,4 +1,4 @@
-1. **ACID** properties
+1. **ACID** properties \n
 **Atomocity**: "The entire transaction happens at once or doesn't happen at all"
 **Consistency**: "The database must be consistent before and after the transaction"
 **Isolation**: "Multiple transaction happen independently without interference"

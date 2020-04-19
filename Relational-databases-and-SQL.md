@@ -35,7 +35,7 @@ All columns in Group By to be selected with the SELECT clause.
 MySQL: MyISAM,innoDB  
 iSAM is the default engine.  
 
-**innoDB **supports referential integrity and foeign keys including cascaded deletes and updates.  MyISAM doesn't support referential integrity.  
+**innoDB** supports referential integrity and foeign keys including cascaded deletes and updates.  MyISAM doesn't support referential integrity.  
 MyISAM does not support transactions wheras InnoDb does.  
 InnoDB supports auto-recovery and rollback of changes.
 

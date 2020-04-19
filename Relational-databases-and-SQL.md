@@ -29,7 +29,8 @@ Non-clustered index creates an object and points
 
 5.  **Query Optmization**:
 Explain plan  
-All columns in Group By to be selected with the SELECT clause.
+All columns in Group By to be selected with the SELECT clause.  
+Check and use indexes wisely.
 
 6. **Database engines**:
 MySQL: MyISAM,innoDB  

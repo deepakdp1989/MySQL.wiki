@@ -158,9 +158,9 @@ Use sub query for order by first and then group by.
 
 13. Delete from multiple tables
 
-DELETE A.*, B.* FROM  
-A INNER JOIN B USING (A.id = B.id)  
-WHERE <<condition>>
+`DELETE A.*, B.* FROM  `
+`A INNER JOIN B USING (A.id = B.id)  `
+`WHERE <<condition>>`
 
 14. Get last generated id. How and where to use it?
 It is important to store this metric.

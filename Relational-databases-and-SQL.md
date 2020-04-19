@@ -232,6 +232,7 @@ use stored procedures.
 https://dev.mysql.com/doc/refman/5.7/en/innodb-deadlocks-handling.html  
 https://dev.mysql.com/doc/refman/5.7/en/innodb-deadlocks.html  
 https://www.percona.com/blog/2014/10/28/how-to-deal-with-mysql-deadlocks/  
+https://vladmihalcea.com/database-deadlock/  
 
 28. Snapshots  
 Data snapshots in data replication  

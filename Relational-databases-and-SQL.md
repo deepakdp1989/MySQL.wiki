@@ -20,9 +20,9 @@ Codd's rules:
 3. **Indexes** clustered and non-clustered indexes, B tree, heap data structure.
 
 Difference between **Clustered and NonClustered Index**:
-1. **Only one clustered index per table**, where as you can have more than one non clustered index
-2. **Clustered index is faster than a non clustered index**, because, the non-clustered index has to refer back to the table, if the selected column is not present in the index.
-3. **Clustered index determines the storage order of rows in the table**, and hence doesn't require additional disk space, but where as a Non Clustered index is stored seperately from the table, additional storage space is required.
+--> **Only one clustered index per table**, where as you can have more than one non clustered index
+--> **Clustered index is faster than a non clustered index**, because, the non-clustered index has to refer back to the table, if the selected column is not present in the index.
+--> **Clustered index determines the storage order of rows in the table**, and hence doesn't require additional disk space, but where as a Non Clustered index is stored seperately from the table, additional storage space is required.
 Non-clustered index creates an object and points 
 
 4. Primary keys, Foreign Keys, Unique keys, Composite keys / index

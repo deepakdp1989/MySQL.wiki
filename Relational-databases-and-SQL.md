@@ -227,23 +227,34 @@ To avoid SQL injection:
 Use parameterized queries or  
 use stored procedures.
 
-27. Deadlock prevention and handling
+27. Deadlock prevention and handling    
 
-28. Snapshots
+https://dev.mysql.com/doc/refman/5.7/en/innodb-deadlocks-handling.html  
+https://dev.mysql.com/doc/refman/5.7/en/innodb-deadlocks.html  
+https://www.percona.com/blog/2014/10/28/how-to-deal-with-mysql-deadlocks/  
+
+28. Snapshots  
+Data snapshots in data replication  
 
 29. Data Warehousing and Data Mining - Snowflake Schema and Star Schema.
 
-30. Replication
+30. Replication  
 
-31. Sharding
+If the master database contains existing data it is necessary to copy this data to each slave. There are different ways to dump the data from the master database.  
+It is usual to provide a connection in the application code with the write access for delete/update/insert which immediately closes on doing the work needed and another connection to SELECT from the database.
+The connection to SELECT is over slave and can be switched to the master on lag of the sync between master and slave.  One can explore ProxySQL.
 
-32. Database Clustering, Distributed databases
+31. Sharding  
+https://www.digitalocean.com/community/tutorials/understanding-database-sharding  
+Helps with horizontal scaling
 
-33. Horizontal scaling, Vertical scaling. Read/Write.
+32. Database Clustering, Distributed databases  
+Database Clustering is the process of combining more than one servers or instances connecting a single database.  
 
-34. Control files:
+33. Horizontal scaling, Vertical scaling. Read/Write.  
 
-35. Query Optimization:
+
+34. Control files  
 
 
 Reference: 
@@ -257,3 +268,5 @@ https://dba.stackexchange.com/questions/164711/how-to-pivot-rows-into-columns-my
 
 Alternative for RANK in MySQL:
 https://codingsight.com/pivot-tables-in-mysql/
+
+https://towardsdatascience.com/high-availability-mysql-cluster-with-load-balancing-using-haproxy-and-heartbeat-40a16e134691

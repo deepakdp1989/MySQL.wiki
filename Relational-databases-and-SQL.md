@@ -31,12 +31,16 @@ Non-clustered index creates an object and points
 Explain plan
 All columns in Group By to be selected
 
-6. Database engines:
-MySQL: iSAM,  
-MSQL:  
-Oracle:  
+6. **Database engines**:
+MySQL: MyISAM,innoDB  
+iSAM is the default engine.  
 
-7. Find nth highest salary - with rank() and without rank(), LIMIT
+**innoDB **supports referential integrity and foeign keys including cascaded deletes and updates.  MyISAM doesn't support referential integrity.
+MyISAM does not support transactions wheras InnoDb does.
+InnoDB supports auto-recovery and rollback of changes.
+
+
+7. Find nth highest salary - with rank() and without rank(), LIMIT, TOP
 
 Using LIMIT in MySQL:
 
@@ -47,7 +51,7 @@ nth highest:
 3rd highest:
 `SELECT salary FROM Employee ORDER BY salary DESC LIMIT 1,1;`
 
-Using ROW_NUMBER() in Oracle:
+Using ROW_NUMBER(): This query will only work well if there are no duplicates    
 
 `SELECT * FROM 
 (
@@ -64,7 +68,10 @@ OVER(ORDER by sal DESC)r FROM Employee)
 WHERE r=&n;`
 reference: https://www.geeksforgeeks.org/find-nth-highest-salary-table/
 
-6. Find organization heirarchy
+6. Find organization heirarchy  
+For input as an employee id, the result set would be the employee and manager in a record and then the manager in the previous record as employee and its manager in the other record and so on.    
+
+Solution: Using recursive CTE
 
 7. Delete duplicate rows in a table - with and without partition(), row_number  
 
@@ -79,7 +86,7 @@ Using Max():
                  `[Country]`
     `);`
 
-Using:  
+Using CTE:  
 `WITH EmployeesCTE As  `
 `(  `
 `SELECT *, ROW_NUMBER() OVER (PARTITION BY ID ORDER BY ID) AS RowNumber`
@@ -88,10 +95,21 @@ Using:
 `DELETE FROM EmployeesCTE WHERE RowNumber > 1;`
 
 
-
 8. Joins - Self join, alias, Left join, Right join, sub queries, exists
 
-7. Union, Union All, Full Union, Coalesce
+[MySQL Joins](https://stevestedman.com/wp-content/uploads/MySqlJoinTypesThumbnail-774x1024.png)  
+
+SELF JOIN  
+INNER JOIN / JOIN  
+LEFT OUTER JOIN / LEFT JOIN  
+RIGHT OUTER JOIN / RIGHT JOIN  
+EXISTS - semi join  
+NOT EXISTS - anti semi join  
+
+Joins with three tables:
+
+
+7. Union, Union All
 
 8. Group by and then order by. Order by and then group by
 
@@ -114,9 +132,11 @@ Phantom read:
 https://csharp-video-tutorials.blogspot.com/2015/08/phantom-reads-example-in-sql-server.html
 
 
-13. Replace NULL
+13. Replace NULL  
+COALESCE statement  
 
-14. Stored procedures
+14. Stored procedures  
+
 
 15. Temporary variables and tables. How and where to use it? Views vs temporary tables.  
 
@@ -130,17 +150,22 @@ If the temporary table is created inside the stored procedure, it gets dropped a
 
 16. Views
 
-17. Check version of database, information_schema, process list
+17. Check version of database, information_schema, process list, date
 
-18. Common Table Expression
+18. Common Table Expression  
+WITH statement  
 
 19. Views, Triggers, Cursor(can be replaced with UPDATE CASE WHEN )
 
 20. Derived tables
 
-21. Alternative for Group by in MS SQL
+21. Alternative for GROUP_CONCAT in MS SQL
 
-22. Preventing SQL injection
+22. Preventing SQL injection  
+
+To avoid SQL injection:  
+Use parameterized queries or  
+use stored procedures.
 
 23. Deadlock prevention and handling
 

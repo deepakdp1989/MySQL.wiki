@@ -28,17 +28,16 @@ Non-clustered index creates an object and points
 4. Primary keys, Foreign Keys, Unique keys, Composite keys / index
 
 5.  **Query Optmization**:
-Explain plan
-All columns in Group By to be selected
+Explain plan  
+All columns in Group By to be selected with the SELECT clause.
 
 6. **Database engines**:
 MySQL: MyISAM,innoDB  
 iSAM is the default engine.  
 
-**innoDB **supports referential integrity and foeign keys including cascaded deletes and updates.  MyISAM doesn't support referential integrity.
-MyISAM does not support transactions wheras InnoDb does.
+**innoDB **supports referential integrity and foeign keys including cascaded deletes and updates.  MyISAM doesn't support referential integrity.  
+MyISAM does not support transactions wheras InnoDb does.  
 InnoDB supports auto-recovery and rollback of changes.
-
 
 7. Find nth highest salary - with rank() and without rank(), LIMIT, TOP
 
@@ -68,12 +67,12 @@ OVER(ORDER by sal DESC)r FROM Employee)
 WHERE r=&n;`
 reference: https://www.geeksforgeeks.org/find-nth-highest-salary-table/
 
-6. Find organization heirarchy  
+8. Find organization heirarchy  
 For input as an employee id, the result set would be the employee and manager in a record and then the manager in the previous record as employee and its manager in the other record and so on.    
 
 Solution: Using recursive CTE
 
-7. Delete duplicate rows in a table - with and without partition(), row_number  
+9. Delete duplicate rows in a table - with and without partition(), row_number  
 
 Using Max():
 `DELETE FROM [SampleDB].[dbo].[Employee]`
@@ -95,31 +94,79 @@ Using CTE:
 `DELETE FROM EmployeesCTE WHERE RowNumber > 1;`
 
 
-8. Joins - Self join, alias, Left join, Right join, sub queries, exists
+10. Joins - Self join, alias, Left join, Right join, sub queries, exists
 
 [MySQL Joins](https://stevestedman.com/wp-content/uploads/MySqlJoinTypesThumbnail-774x1024.png)  
 
-SELF JOIN  
-INNER JOIN / JOIN  
-LEFT OUTER JOIN / LEFT JOIN  
-RIGHT OUTER JOIN / RIGHT JOIN  
-EXISTS - semi join  
-NOT EXISTS - anti semi join  
+SELF JOIN  - All rows in a table  
+INNER JOIN / JOIN  - Rows from both the tables having matching values for the joining column  
+LEFT OUTER JOIN / LEFT JOIN  - All rows from the left table  
+LEFT JOIN with exclusion  - All rows from left table except the rows having matching values for the joining column  
+RIGHT OUTER JOIN / RIGHT JOIN   - All rows from the right table  
+EXISTS - semi join  - Similar to inner join  
 
-Joins with three tables:
+`SELECT *`
+`FROM Table1 t1`
+`WHERE EXISTS (SELECT 1`
+`FROM Table2 t2`
+`WHERE t1.fk = t2.id`
+`);  `
 
+NOT EXISTS - anti semi join  - Similar to left join with exclusion  
 
-7. Union, Union All
+`SELECT *`
+`FROM Table1 t1`
+`WHERE NOT EXISTS (SELECT 1`
+`FROM Table2 t2`
+`WHERE t1.fk = t2.id`
+`);`
 
-8. Group by and then order by. Order by and then group by
+Joins with three tables: INNER JOIN to SELECT, LEFT JOIN to exclude the other   
 
-9. Delete from multiple tables
+FULL OUTER JOIN: All records from two tables.
 
-10. Get last generated id. How and where to use it?
+`SELECT * FROM Table1 t1`
+`LEFT OUTER JOIN Table2 t2`
+`ON t1.fk = t2.id`
+`UNION`
+`SELECT * FROM Table1 t1`
+`RIGHT OUTER JOIN Table2 t2`
+`ON t1.fk = t2.id;`
 
-11. With statement
+FULL OUTER JOIN with exclusion: All records from the two tables except the common ones as per the joining column.
 
-12. Transactions
+`SELECT * FROM Table1 t1`
+`LEFT OUTER JOIN Table2 t2`
+`ON t1.fk = t2.id`
+`WHERE t2.id IS NOT NULL`
+`UNION`
+`SELECT * FROM Table1 t1`
+`RIGHT OUTER JOIN Table2 t2`
+`ON t1.fk = t2.id`
+`WHERE t1.ID IS NOT NULL;`
+
+11. Union, Union All
+
+UNION of two tables gets all the records from the tables after eliminating the duplicates.  
+UNION ALL of two tables gets all the records from the tables without eliminating the duplicates.
+
+12. GROUP BY and then ORDER BY. ORDER BY and then GROUP BY  
+
+group by first and then order by can be done.
+Use sub query for order by first and then group by.
+
+13. Delete from multiple tables
+
+DELETE A.*, B.* FROM  
+A INNER JOIN B USING (A.id = B.id)  
+WHERE <<condition>>
+
+14. Get last generated id. How and where to use it?
+It is important to store this metric.
+
+15. With statement
+
+16. Transactions
 Concurrency:
 https://csharp-video-tutorials.blogspot.com/2015/08/sql-server-concurrent-transactions.html
 Dirty Read:
@@ -132,13 +179,26 @@ Phantom read:
 https://csharp-video-tutorials.blogspot.com/2015/08/phantom-reads-example-in-sql-server.html
 
 
-13. Replace NULL  
-COALESCE statement  
+17. Replace NULL  
+COALESCE statement , CASE WHEN, ISNULL.
 
-14. Stored procedures  
+18. Stored procedures  
+Importance of stored procedures:  
+Reusability,   less transfer over network as only the procedure call is transferred and not the entire query.
 
 
-15. Temporary variables and tables. How and where to use it? Views vs temporary tables.  
+`DELIMITER //`
+`CREATE PROCEDURE country_hos`
+`(IN con CHAR(20))`
+`BEGIN`
+  `SELECT Name, HeadOfState FROM Country`
+  `WHERE Continent = con;`
+`END //`
+`DELIMITER ;`   
+
+CALL country_hos('Europe');
+
+19. Temporary variables and tables. How and where to use it? Views vs temporary tables.  
 
 https://www.c-sharpcorner.com/article/difference-among-cte-derived-table-temp-table-sub-query/
 
@@ -148,42 +208,42 @@ Therefore, a best practice is to always remove temporary tables manually when th
 
 If the temporary table is created inside the stored procedure, it gets dropped automatically upon the completion of stored procedure execution.
 
-16. Views
+20. Views
 
-17. Check version of database, information_schema, process list, date
+21. Check version of database, information_schema, process list, date
 
-18. Common Table Expression  
+22. Common Table Expression  
 WITH statement  
 
-19. Views, Triggers, Cursor(can be replaced with UPDATE CASE WHEN )
+23. Views, Triggers, Cursor(can be replaced with UPDATE CASE WHEN )
 
-20. Derived tables
+24. Derived tables
 
-21. Alternative for GROUP_CONCAT in MS SQL
+25. Alternative for GROUP_CONCAT in MS SQL
 
-22. Preventing SQL injection  
+26. Preventing SQL injection  
 
 To avoid SQL injection:  
 Use parameterized queries or  
 use stored procedures.
 
-23. Deadlock prevention and handling
+27. Deadlock prevention and handling
 
-24. Snapshots
+28. Snapshots
 
-25. Data Warehousing and Data Mining - Snowflake Schema and Star Schema.
+29. Data Warehousing and Data Mining - Snowflake Schema and Star Schema.
 
-26. Replication
+30. Replication
 
-27. Sharding
+31. Sharding
 
-28. Database Clustering, Distributed databases
+32. Database Clustering, Distributed databases
 
-29. Horizontal scaling, Vertical scaling. Read/Write.
+33. Horizontal scaling, Vertical scaling. Read/Write.
 
-30. Control files:
+34. Control files:
 
-31. Query Optimization:
+35. Query Optimization:
 
 
 Reference: 

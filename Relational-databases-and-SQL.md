@@ -36,8 +36,8 @@ Check and use indexes wisely.
 MySQL: MyISAM,innoDB  
 iSAM is the default engine.  
 
-**innoDB** supports referential integrity and foeign keys including cascaded deletes and updates.  MyISAM doesn't support referential integrity.  
-MyISAM does not support transactions wheras InnoDb does.  
+**innoDB** supports referential integrity and foreign keys including cascaded deletes and updates.  MyISAM doesn't support referential integrity.  
+MyISAM does not support transactions whereas InnoDb does.  
 InnoDB supports auto-recovery and rollback of changes.
 
 7. Find nth highest salary - with rank() and without rank(), LIMIT, TOP

@@ -49,7 +49,7 @@ nth highest:
 2nd highest:
 `SELECT salary FROM Employee ORDER BY salary DESC LIMIT 1,1;`
 3rd highest:
-`SELECT salary FROM Employee ORDER BY salary DESC LIMIT 1,1;`
+`SELECT salary FROM Employee ORDER BY salary DESC LIMIT 2,1;`
 
 Using ROW_NUMBER(): This query will only work well if there are no duplicates    
 
